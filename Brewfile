@@ -96,6 +96,7 @@ brew "mailsy"
 # Mac App Store command-line interface
 brew "mas"
 # Package compiler and linker metadata toolkit
+brew "poppler"
 brew "pkgconf"
 # Interpreted, interactive, object-oriented programming language
 brew "python@3.14"
