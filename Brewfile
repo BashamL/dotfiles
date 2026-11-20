@@ -95,9 +95,9 @@ brew "lefthook"
 brew "mailsy"
 # Mac App Store command-line interface
 brew "mas"
-# Package compiler and linker metadata toolkit
 # PDF rendering and inspection tools (pdftotext, pdftoppm, pdffonts)
 brew "poppler"
+# Package compiler and linker metadata toolkit
 brew "pkgconf"
 # Interpreted, interactive, object-oriented programming language
 brew "python@3.14"
