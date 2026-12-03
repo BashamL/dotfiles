@@ -153,4 +153,5 @@ The cursor streaks when it jumps: `~/dotfiles/ghostty/shaders/cursor-trail.glsl`
 | `~/dotfiles/ghostty/config.ghostty` | Terminal |
 | `~/dotfiles/yazi/` | File manager |
 | `~/dotfiles/git/gitconfig` | Git defaults and aliases |
+| `~/dotfiles/mise/config.toml` | Default Node and global CLIs (`mise use -g` writes here) |
 | `~/.dotfiles-backup/20261029/` | Your config from before today |

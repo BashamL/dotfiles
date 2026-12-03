@@ -13,10 +13,11 @@ git clone https://github.com/BashamL/dotfiles ~/dotfiles
 
 Then open a new terminal tab. `install.sh` is safe to run again. It:
 
-- links `starship.toml`, the Ghostty config and the yazi config into `~/.config`, moving any existing file aside
+- links `starship.toml`, the Ghostty config, the yazi config and the global mise config into `~/.config`, moving any existing file aside
 - adds a line to `~/.zshenv`, `~/.zprofile` and `~/.zshrc` that loads its copy in `zsh/`: PATH for every shell, Homebrew for login shells, the rest for the prompt
 - includes `git/gitconfig` from `~/.gitconfig`: delta for diffs, zdiff3 conflict markers and a few aliases
 - installs the `Brewfile` (all of it, apps included: trim it first on your Mac), two Oh My Zsh plugins (fzf-tab and you-should-use), the yazi theme and the gh-dash extension
+- runs `mise install` for the default Node and the CLIs in `mise/config.toml`
 - adds `agents/machine.md` to `~/.claude/CLAUDE.md`, and copies it into `~/.codex/AGENTS.md` and `~/AGENTS.md` if they exist, so coding agents know what's installed
 
 `agents/machine.md` describes my Mac. Edit it, or remove that part of `install.sh`, before you run it on yours.
@@ -30,6 +31,7 @@ Then open a new terminal tab. `install.sh` is safe to run again. It:
 | `ghostty/` | Terminal config and a cursor-trail shader |
 | `yazi/` | File manager config, opened with `y` |
 | `git/gitconfig` | Git defaults and aliases |
+| `mise/config.toml` | Global mise tools: the default Node outside pinned projects, and CLIs added with `mise use -g` |
 | `agents/machine.md` | Notes for coding agents about this machine |
 | `Brewfile` | Everything Homebrew installs on my Mac: command-line tools, apps, App Store apps and VS Code extensions |
 

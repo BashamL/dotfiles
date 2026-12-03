@@ -16,6 +16,7 @@ link() {
 link starship/starship.toml "$HOME/.config/starship.toml"
 link ghostty/config.ghostty "$HOME/.config/ghostty/config.ghostty"
 link yazi "$HOME/.config/yazi"
+link mise/config.toml "$HOME/.config/mise/config.toml"
 
 # ~/.zshenv, ~/.zprofile and ~/.zshrc load their copies in zsh/
 for f in zshenv zprofile zshrc; do
@@ -48,6 +49,9 @@ done
 
 # Homebrew packages
 brew bundle --file="$DOT/Brewfile"
+
+# Global mise tools: the default Node and CLIs installed with `mise use -g`
+(cd "$HOME" && mise install)
 
 # Extra Oh My Zsh plugins
 CUSTOM="${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins"
