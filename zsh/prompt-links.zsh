@@ -8,8 +8,19 @@
 # "m"), and URLs carry no lowercase "m": hosts are upper-cased, and paths write
 # it as %6D. Both still open the same place.
 
+# Terminals that render OSC 8. Others, such as the Claude desktop app's terminal
+# panel, print the codes as text, so they get the coloured text alone.
+case $TERM_PROGRAM in
+  ghostty|iTerm.app|WezTerm|vscode) _prompt_links_supported=1 ;;
+  *) _prompt_links_supported=0 ;;
+esac
+
 # _prompt_link <url> <text> <colour sgr>, into $REPLY
 _prompt_link() {
+  if (( ! _prompt_links_supported )); then
+    REPLY=$'\e['$3m$2$'\e[0m'
+    return
+  fi
   local url=${1//\%/%25}
   url=${url// /%20}
   url=${url//m/%6D}
