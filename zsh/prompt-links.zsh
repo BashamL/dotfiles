@@ -8,12 +8,10 @@
 # "m"), and URLs carry no lowercase "m": hosts are upper-cased, and paths write
 # it as %6D. Both still open the same place.
 
-# Terminals that render OSC 8. Others, such as the Claude desktop app's terminal
-# panel, print the codes as text, so they get the coloured text alone.
-case $TERM_PROGRAM in
-  ghostty|iTerm.app|WezTerm|vscode) _prompt_links_supported=1 ;;
-  *) _prompt_links_supported=0 ;;
-esac
+# Off: Starship 1.28 rewrites the ESC of an OSC 8 code in an env_var value as a
+# literal "^[", so every terminal showed the codes as text. Set to 1 again once
+# `starship module env_var.PROMPT_LINK_DIR | od -c` shows 033 before "]8;;".
+_prompt_links_supported=0
 
 # _prompt_link <url> <text> <colour sgr>, into $REPLY
 _prompt_link() {
