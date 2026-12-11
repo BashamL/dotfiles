@@ -118,7 +118,7 @@ brew "stripe/stripe-cli/stripe", trusted: true
 # Password manager that keeps all passwords secure behind one password
 cask "1password"
 # Command-line helper for the 1Password password manager
-cask "1password-cli@beta"
+cask "1password-cli"
 # Chromium based browser
 cask "arc"
 # Tool to customise input devices and automate computer systems
